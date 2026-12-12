@@ -1,0 +1,1520 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5F1E7">
+<title>Little Journey - Untuk Adik</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --cream:#F5F1E7;
+  --white:#FFFEFA;
+  --sage:#A8BDA7;
+  --teal:#34776E;
+  --deep:#285D56;
+  --gold:#C99B55;
+  --terracotta:#C47D61;
+  --text:#344D45;
+  --muted:#819087;
+  --border:#E5E0D3;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:
+    radial-gradient(circle at 10% 10%,#DDE8D6 0%,transparent 35%),
+    radial-gradient(circle at 90% 90%,#F0DFCA 0%,transparent 35%),
+    var(--cream);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button {font:inherit;cursor:pointer}
+
+.app {
+  max-width:1050px;
+  width:100%;
+  margin:auto;
+  padding:20px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0 22px;
+}
+
+.brand {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:700;
+  color:var(--deep);
+}
+
+.brand span {color:var(--terracotta)}
+
+.music {
+  background:var(--white);
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:30px;
+  color:var(--teal);
+  font-size:11px;
+}
+
+.card {
+  background:rgba(255,254,250,.95);
+  border:1px solid #E8E2D5;
+  border-radius:23px;
+  overflow:hidden;
+  box-shadow:0 20px 65px #56634b15;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  padding:18px 27px;
+  border-bottom:1px solid var(--border);
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--teal);
+  font-weight:800;
+}
+
+.screen {
+  display:none;
+  padding:45px;
+  animation:enter .45s ease;
+}
+
+.screen.active {display:block}
+
+@keyframes enter {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.center {text-align:center}
+
+.eyebrow {
+  color:var(--terracotta);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+}
+
+.hero {
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  margin-bottom:20px;
+  color:var(--deep);
+}
+
+.hero span {color:var(--terracotta)}
+
+.subtitle {
+  max-width:570px;
+  margin:auto;
+  font-size:14px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+.illustration {
+  width:155px;
+  height:155px;
+  margin:35px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:70px;
+  background:linear-gradient(145deg,#E4EBD9,#F0DCC4);
+  box-shadow:0 15px 35px #8c9c7825;
+  animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% {transform:translateY(-12px)}
+}
+
+.primary {
+  background:var(--teal);
+  color:white;
+  border:0;
+  padding:15px 27px;
+  border-radius:9px;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.2s;
+  box-shadow:0 7px 20px #34776e25;
+}
+
+.primary:hover {
+  background:var(--deep);
+  transform:translateY(-3px);
+}
+
+.secondary {
+  background:var(--white);
+  color:var(--teal);
+  border:1px solid var(--border);
+  padding:13px 22px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.note {
+  margin-top:20px;
+  color:#A5A89A;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* PEMBUKA */
+
+.opening {
+  max-width:700px;
+  margin:auto;
+}
+
+.opening h1 {
+  font-size:clamp(30px,5vw,47px);
+  line-height:1.25;
+  margin-bottom:25px;
+  color:var(--deep);
+}
+
+.opening p {
+  font-size:14px;
+  line-height:2;
+  color:#68796E;
+  margin-bottom:16px;
+}
+
+/* PROGRESS */
+
+.progress {
+  margin-bottom:30px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.track {
+  height:6px;
+  background:#E8E8DE;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--sage),var(--teal));
+  width:0;
+  transition:.4s;
+}
+
+/* MEMORY GAME */
+
+.level {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--terracotta);
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.game-title {
+  font-size:clamp(27px,4vw,39px);
+  color:var(--deep);
+  margin-bottom:12px;
+}
+
+.desc {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.memory-grid {
+  max-width:400px;
+  margin:25px auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.tile {
+  aspect-ratio:1;
+  background:#EDF0E7;
+  border:2px solid transparent;
+  border-radius:16px;
+  font-size:30px;
+  color:var(--teal);
+  transition:.18s;
+  box-shadow:0 3px 8px #526b5010;
+}
+
+.tile.active {
+  background:#E3C995;
+  border-color:#C99B55;
+  transform:scale(.94);
+  box-shadow:0 0 25px #C99B5580;
+}
+
+.tile:disabled {cursor:default}
+
+.game-status {
+  min-height:25px;
+  font-size:12px;
+  color:var(--teal);
+  font-weight:700;
+  margin:15px 0;
+}
+
+/* CATCH GAME */
+
+.canvas-wrap {
+  position:relative;
+  max-width:580px;
+  margin:20px auto;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #DCE3D5;
+  background:#EAF0E3;
+}
+
+#gameCanvas {
+  width:100%;
+  display:block;
+  touch-action:none;
+}
+
+.game-stats {
+  display:flex;
+  justify-content:space-between;
+  max-width:580px;
+  margin:auto;
+  color:var(--teal);
+  font-size:12px;
+  font-weight:700;
+}
+
+.control-hint {
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  margin:13px 0;
+}
+
+.game-result {
+  background:#EDF2E9;
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+  margin-top:15px;
+  color:var(--deep);
+}
+
+.hidden {display:none!important}
+
+/* SURAT */
+
+.letter {
+  max-width:720px;
+  margin:auto;
+  padding:32px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(140deg,#FFFDF7,#F7F4E9);
+  position:relative;
+}
+
+.letter:after {
+  content:"✦";
+  position:absolute;
+  top:20px;
+  right:25px;
+  color:var(--gold);
+  font-size:23px;
+}
+
+.letter h2 {
+  font-size:28px;
+  color:var(--deep);
+  margin-bottom:25px;
+}
+
+.letter p {
+  color:#66776B;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:16px;
+}
+
+.letter .signature {
+  color:var(--terracotta);
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin-top:25px;
+}
+
+/* KEPUTUSAN */
+
+.decision-area {
+  max-width:520px;
+  width:100%;
+  height:165px;
+  position:relative;
+  overflow:hidden;
+  margin:30px auto 0;
+  border:1px dashed #C9D1C1;
+  border-radius:15px;
+  background:#F5F5EC;
+}
+
+#yes {
+  position:absolute;
+  left:6%;
+  top:60px;
+}
+
+#no {
+  position:absolute;
+  right:6%;
+  top:60px;
+  background:var(--terracotta);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:15px 21px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:15px;
+}
+
+/* ENDING */
+
+.success-icon {
+  height:120px;
+  width:120px;
+  border-radius:50%;
+  background:#E5EBD9;
+  margin:20px auto 30px;
+  display:grid;
+  place-items:center;
+  font-size:55px;
+  box-shadow:0 0 35px #91a98230;
+}
+
+.ending-letter {
+  max-width:650px;
+  margin:25px auto;
+  padding:27px;
+  text-align:left;
+  border-radius:14px;
+  background:#F6F4EA;
+  border:1px solid var(--border);
+}
+
+.ending-letter p {
+  color:#66776B;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.footer {
+  padding:17px 25px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  color:#A3A899;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,30px);
+  opacity:0;
+  background:var(--deep);
+  color:white;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:12px;
+  z-index:100;
+  transition:.3s;
+  width:max-content;
+  max-width:90%;
+  pointer-events:none;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+.particle {
+  position:fixed;
+  top:-20px;
+  z-index:100;
+  pointer-events:none;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(500deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:650px) {
+  .app {padding:12px}
+  .screen {padding:28px 19px}
+  .header {padding:15px}
+  .memory-grid {gap:9px}
+  .tile {font-size:25px}
+  .letter {padding:24px 18px}
+  .illustration {width:125px;height:125px;font-size:55px}
+  .footer {padding:15px;gap:10px;flex-wrap:wrap}
+  .decision-area {height:175px}
+  #yes {left:3%;top:65px}
+  #no {right:3%;top:65px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<nav class="nav">
+  <div class="brand">LITTLE <span>JOURNEY.</span></div>
+  <button class="music" id="musicBtn" onclick="toggleSound()">
+    ♫ SUARA AKTIF
+  </button>
+</nav>
+
+<div class="card">
+
+<div class="header">
+  <span>SEBUAH PERJALANAN KECIL</span>
+  <span id="status">SELAMAT DATANG</span>
+</div>
+
+<!-- HALAMAN 0 -->
+
+<section class="screen active center" id="s0">
+
+  <div class="eyebrow">SEBUAH SESUATU UNTUKMU</div>
+
+  <h1 class="hero">
+    LITTLE<br>
+    <span>JOURNEY.</span>
+  </h1>
+
+  <p class="subtitle">
+    Sebuah perjalanan kecil yang dibuat khusus
+    untuk seseorang yang istimewa.
+  </p>
+
+  <div class="illustration">🌿</div>
+
+  <button class="primary" onclick="go(1)">
+    MULAI PERJALANAN →
+  </button>
+
+  <div class="note">DIBUAT DENGAN SEPENUH HATI</div>
+
+</section>
+
+<!-- HALAMAN 1: PEMBUKA -->
+
+<section class="screen" id="s1">
+
+  <div class="opening">
+
+    <div class="eyebrow">01 — PESAN PAGI</div>
+
+    <h1>
+      Selamat pagi,<br>
+      adekkk <span style="color:#C47D61">cantikk.</span>
+    </h1>
+
+    <p>
+      Mungkin pagi ini kamu sudah bangun, atau bahkan
+      baru saja membuka mata. Kakak nggak tahu bagaimana
+      perasaanmu pagi ini. Mungkin masih ada rasa kecewa,
+      sedih, atau sakit hati yang tertinggal dari kejadian semalam.
+    </p>
+
+    <p>
+      Kakak tahu, mungkin kata maaf saja belum cukup
+      untuk menghapus semuanya. Tapi setidaknya,
+      kakak ingin mencoba memperbaiki keadaan.
+    </p>
+
+    <p>
+      Karena itu, kakak membuat sesuatu khusus untuk kamu.
+      Sederhana, memang, tapi dibuat dengan sepenuh hati.
+    </p>
+
+    <p>
+      Semoga kamu suka, ya. Ikuti setiap langkah kecilnya
+      sampai selesai. Ada sesuatu yang ingin kakak sampaikan
+      di akhir perjalanan ini. 🤍
+    </p>
+
+    <button class="primary" onclick="go(2)">
+      LANJUTKAN →
+    </button>
+
+  </div>
+
+</section>
+
+<!-- HALAMAN 2: MEMORY GAME -->
+
+<section class="screen center" id="s2">
+
+  <div class="progress">
+    <div class="progress-info">
+      <span>PERMAINAN 1 DARI 2</span>
+      <span>INGAT POLA</span>
+    </div>
+    <div class="track"><div class="fill" style="width:35%"></div></div>
+  </div>
+
+  <div class="level">PERMAINAN PERTAMA</div>
+
+  <h2 class="game-title">Ingat Polanya!</h2>
+
+  <p class="desc">
+    Perhatikan urutan simbol yang menyala.
+    Setelah semuanya selesai, ulangi urutannya dengan benar.
+    Ada 6 langkah. Jangan sampai salah!
+  </p>
+
+  <div class="memory-grid" id="memoryGrid">
+    <button class="tile" onclick="tapTile(0)">☀</button>
+    <button class="tile" onclick="tapTile(1)">☘</button>
+    <button class="tile" onclick="tapTile(2)">✿</button>
+    <button class="tile" onclick="tapTile(3)">◆</button>
+    <button class="tile" onclick="tapTile(4)">☾</button>
+    <button class="tile" onclick="tapTile(5)">✦</button>
+  </div>
+
+  <div class="game-status" id="memoryStatus">
+    Tekan tombol mulai untuk melihat pola.
+  </div>
+
+  <button class="primary" id="memoryStart" onclick="startMemory()">
+    MULAI PERMAINAN
+  </button>
+
+  <button class="primary hidden" id="memoryNext" onclick="go(3)">
+    LANJUT KE PERMAINAN 2 →
+  </button>
+
+</section>
+
+<!-- HALAMAN 3: CATCH GAME -->
+
+<section class="screen center" id="s3">
+
+  <div class="progress">
+    <div class="progress-info">
+      <span>PERMAINAN 2 DARI 2</span>
+      <span>TANGKAP CAHAYA</span>
+    </div>
+    <div class="track"><div class="fill" style="width:70%"></div></div>
+  </div>
+
+  <div class="level">PERMAINAN KEDUA</div>
+
+  <h2 class="game-title">Tangkap Cahayanya!</h2>
+
+  <p class="desc">
+    Gerakkan keranjang untuk menangkap cahaya yang jatuh.
+    Kumpulkan 12 cahaya sebelum waktu habis.
+    Hati-hati, jangan sampai terlalu banyak terlewat!
+  </p>
+
+  <div class="game-stats">
+    <span>TERKUMPUL: <b id="score">0</b> / 12</span>
+    <span>WAKTU: <b id="time">35</b> DETIK</span>
+    <span>TERLEWAT: <b id="miss">0</b> / 8</span>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="580" height="330"></canvas>
+  </div>
+
+  <p class="control-hint">
+    Geser keranjang dengan jari atau mouse.
+    Bisa juga gunakan tombol panah kiri dan kanan.
+  </p>
+
+  <button class="primary" id="catchStart" onclick="startCatch()">
+    MULAI MENANGKAP
+  </button>
+
+  <div class="game-result hidden" id="catchResult">
+    <h3 id="resultTitle">Hebat!</h3>
+    <p id="resultText"></p>
+    <button class="primary" id="catchNext" onclick="go(4)">
+      BUKA PESAN RAHASIA →
+    </button>
+    <button class="secondary hidden" id="catchRetry" onclick="startCatch()">
+      COBA LAGI
+    </button>
+  </div>
+
+</section>
+
+<!-- HALAMAN 4: SURAT -->
+
+<section class="screen" id="s4">
+
+  <div class="eyebrow">PESAN RAHASIA — KHUSUS UNTUKMU</div>
+
+  <div class="letter">
+
+    <h2>Untuk adik tersayang,</h2>
+
+    <p>Dek, kakak mau minta maaf.</p>
+
+    <p>
+      Maaf untuk kejadian semalam. Maaf kalau ada
+      ucapan kakak yang menyakitimu, sikap kakak
+      yang membuatmu kecewa, atau hal-hal yang
+      tanpa sadar membuatmu merasa tidak dihargai.
+    </p>
+
+    <p>
+      Kakak sadar, mungkin dari sudut pandang kakak
+      semuanya terlihat sederhana, tetapi bukan berarti
+      perasaanmu juga sederhana. Kakak nggak seharusnya
+      mengabaikan apa yang kamu rasakan.
+    </p>
+
+    <p>
+      Kakak nggak ingin membenarkan diri sendiri
+      atau mencari siapa yang paling benar.
+      Kakak hanya ingin belajar memahami perasaanmu
+      dengan lebih baik.
+    </p>
+
+    <p>
+      Kamu nggak harus langsung baik-baik saja.
+      Kalau masih butuh waktu, nggak apa-apa.
+      Kakak akan menghargainya.
+    </p>
+
+    <p>
+      Satu hal yang perlu kamu tahu, sebesar apa pun
+      perbedaan pendapat kita, kamu tetap adik
+      yang kakak sayangi.
+    </p>
+
+    <p>
+      Kakak mungkin nggak selalu bisa menunjukkan
+      rasa sayang dengan cara yang tepat.
+      Tapi bukan berarti rasa sayang itu nggak ada.
+    </p>
+
+    <p>
+      <b style="color:#34776E">Kakak benar-benar minta maaf, Dek.</b>
+    </p>
+
+    <p>
+      Terima kasih sudah menjadi bagian indah
+      dalam hidup kakak.
+    </p>
+
+    <div class="signature">
+      Dengan penuh kasih,<br>
+      Kakak. 🤍
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:28px">
+    <button class="primary" onclick="go(5)">
+      LANJUTKAN →
+    </button>
+  </div>
+
+</section>
+
+<!-- HALAMAN 5: KEPUTUSAN -->
+
+<section class="screen center" id="s5">
+
+  <div class="eyebrow">SATU HAL TERAKHIR</div>
+
+  <div class="illustration">🤍</div>
+
+  <h1 class="hero" style="font-size:43px">
+    Bisakah kita<br>
+    <span>baik-baik lagi?</span>
+  </h1>
+
+  <p class="subtitle">
+    Kakak nggak meminta semuanya langsung kembali seperti semula.
+    Kakak hanya berharap kita bisa pelan-pelan memperbaiki semuanya.
+    <br><br>
+    Kalau kamu sudah siap, kakak ingin kita baik-baik lagi.
+  </p>
+
+  <div class="decision-area" id="decisionArea">
+
+    <button class="primary" id="yes" onclick="finish()">
+      MAAFIN KAKAK 🤍
+    </button>
+
+    <button id="no">
+      BELUM MAU
+    </button>
+
+  </div>
+
+  <div class="hint" id="hint">
+    Pilihan ada di tanganmu. Tapi tombol satunya agak bandel. 😏
+  </div>
+
+</section>
+
+<!-- HALAMAN 6: ENDING -->
+
+<section class="screen center" id="s6">
+
+  <div class="eyebrow">SEBUAH AKHIR YANG INDAH</div>
+
+  <div class="success-icon">🌷</div>
+
+  <h1 class="hero" style="font-size:48px">
+    TERIMA KASIH,<br>
+    <span>ADIK SAYANG.</span>
+  </h1>
+
+  <p class="subtitle">
+    Terima kasih sudah meluangkan waktu
+    untuk menyelesaikan perjalanan kecil ini.
+  </p>
+
+  <div class="ending-letter">
+
+    <p>Untuk adek cantikk,</p>
+
+    <p>
+      Terima kasih sudah mau membuka hati dan
+      memberi kakak kesempatan untuk memperbaiki keadaan.
+    </p>
+
+    <p>
+      Kakak nggak ingin hanya meminta maaf hari ini,
+      lalu mengulangi kesalahan yang sama di kemudian hari.
+      Kakak ingin belajar menjadi lebih baik,
+      bukan hanya lewat kata-kata, tetapi juga lewat sikap.
+    </p>
+
+    <p>
+      Kalau suatu saat kita kembali berbeda pendapat,
+      semoga kita tetap bisa saling mendengarkan.
+      Jangan pernah merasa bahwa kamu harus memendam
+      semuanya sendirian.
+    </p>
+
+    <p>
+      Tetap jadi diri kamu sendiri, tetap tersenyum,
+      dan jangan lupa bahagia.
+    </p>
+
+    <p>
+      Maaf untuk semalam, ya, Dek.
+      Semoga setelah pagi ini, hati kita bisa sedikit
+      lebih tenang dan semuanya menjadi lebih baik.
+    </p>
+
+    <p style="color:#34776E;font-weight:700">
+      Kakak sayang adek. Selalu. 🤍
+    </p>
+
+    <div class="signature">
+      Kakak yang selalu menyayangimu.
+    </div>
+
+  </div>
+
+  <button class="primary" onclick="restart()">
+    ULANGI PERJALANAN ↻
+  </button>
+
+  <div class="note">PERJALANAN INI BERAKHIR, TAPI KASIH SAYANG TIDAK.</div>
+
+</section>
+
+<div class="footer">
+  <span>LITTLE JOURNEY</span>
+  <span>DIBUAT DENGAN SEPENUH HATI © 2026</span>
+</div>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ===================================
+// NAVIGASI
+// ===================================
+
+function go(n) {
+  document.querySelectorAll(".screen").forEach(s=>{
+    s.classList.remove("active");
+  });
+
+  document.getElementById("s"+n).classList.add("active");
+
+  const labels = [
+    "SELAMAT DATANG",
+    "PESAN PAGI",
+    "PERMAINAN 1",
+    "PERMAINAN 2",
+    "PESAN RAHASIA",
+    "KEPUTUSAN",
+    "SELESAI"
+  ];
+
+  document.getElementById("status").textContent=labels[n];
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  beep(500);
+}
+
+// ===================================
+// SUARA
+// ===================================
+
+let soundOn=true;
+let audioContext;
+
+function beep(freq=500) {
+  if(!soundOn) return;
+
+  try {
+    audioContext=audioContext||
+      new (window.AudioContext||window.webkitAudioContext)();
+
+    if(audioContext.state==="suspended") audioContext.resume();
+
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.frequency.value=freq;
+    osc.type="sine";
+
+    gain.gain.setValueAtTime(.05,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,audioContext.currentTime+.15
+    );
+
+    osc.start();
+    osc.stop(audioContext.currentTime+.15);
+  }catch(e){}
+}
+
+function toggleSound() {
+  soundOn=!soundOn;
+  document.getElementById("musicBtn").textContent=
+    soundOn?"♫ SUARA AKTIF":"♫ SUARA MATI";
+  beep(700);
+}
+
+// ===================================
+// PESAN TOAST
+// ===================================
+
+let toastTimer;
+
+function toast(message) {
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    t.classList.remove("show");
+  },2200);
+}
+
+// ===================================
+// GAME 1: INGAT POLA
+// ===================================
+
+const tiles=[...document.querySelectorAll(".tile")];
+
+const symbols=["☀","☘","✿","◆","☾","✦"];
+
+let sequence=[];
+let playerIndex=0;
+let memoryActive=false;
+let memoryWon=false;
+
+function startMemory() {
+
+  sequence=[];
+  playerIndex=0;
+  memoryActive=false;
+  memoryWon=false;
+
+  document.getElementById("memoryStart").classList.add("hidden");
+  document.getElementById("memoryNext").classList.add("hidden");
+
+  tiles.forEach(t=>{
+    t.disabled=true;
+    t.classList.remove("active");
+  });
+
+  // Enam langkah pola
+  for(let i=0;i<6;i++) {
+    let next=Math.floor(Math.random()*6);
+
+    // Hindari simbol sama berturut-turut
+    while(i>0 && next===sequence[i-1]) {
+      next=Math.floor(Math.random()*6);
+    }
+
+    sequence.push(next);
+  }
+
+  document.getElementById("memoryStatus").textContent=
+    "Perhatikan baik-baik urutan simbolnya...";
+
+  playSequence();
+
+}
+
+function flashTile(index) {
+  tiles[index].classList.add("active");
+  beep(500+index*90);
+
+  setTimeout(()=>{
+    tiles[index].classList.remove("active");
+  },430);
+}
+
+function playSequence() {
+  sequence.forEach((index,i)=>{
+    setTimeout(()=>{
+      flashTile(index);
+    },900+i*800);
+  });
+
+  setTimeout(()=>{
+    memoryActive=true;
+    tiles.forEach(t=>t.disabled=false);
+
+    document.getElementById("memoryStatus").textContent=
+      "Sekarang ulangi urutan yang tadi kamu lihat!";
+  },900+sequence.length*800);
+}
+
+function tapTile(index) {
+
+  if(!memoryActive || memoryWon) return;
+
+  flashTile(index);
+
+  if(index!==sequence[playerIndex]) {
+
+    memoryActive=false;
+    playerIndex=0;
+
+    document.getElementById("memoryStatus").textContent=
+      "Belum tepat! Perhatikan lagi dan coba ulangi.";
+
+    tiles.forEach(t=>t.disabled=true);
+
+    setTimeout(()=>{
+      playSequence();
+    },1200);
+
+    return;
+  }
+
+  playerIndex++;
+
+  if(playerIndex===sequence.length) {
+
+    memoryWon=true;
+    memoryActive=false;
+
+    tiles.forEach(t=>t.disabled=true);
+
+    document.getElementById("memoryStatus").textContent=
+      "Hebat! Kamu berhasil mengingat seluruh urutan!";
+
+    document.getElementById("memoryNext")
+      .classList.remove("hidden");
+
+    beep(850);
+
+  }else{
+
+    document.getElementById("memoryStatus").textContent=
+      "Benar! "+playerIndex+" dari 6 langkah.";
+
+  }
+
+}
+
+// ===================================
+// GAME 2: TANGKAP CAHAYA
+// ===================================
+
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+
+let running=false;
+let score=0;
+let misses=0;
+let timeLeft=35;
+let basketX=260;
+let objects=[];
+let lastTime=0;
+let spawnTimer=0;
+let frameId;
+let gameEnd=false;
+
+const basketY=286;
+
+function drawGame() {
+
+  ctx.clearRect(0,0,580,330);
+
+  // Latar
+  const gradient=ctx.createLinearGradient(0,0,0,330);
+  gradient.addColorStop(0,"#EDF2E6");
+  gradient.addColorStop(1,"#DCE8D5");
+
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,580,330);
+
+  // Hiasan lingkaran
+  ctx.fillStyle="#FFFFFF55";
+  for(let i=0;i<12;i++) {
+    ctx.beginPath();
+    ctx.arc(i*55+20,(i%3)*40+20,3,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Keranjang
+  ctx.fillStyle="#B77B55";
+  ctx.beginPath();
+  ctx.roundRect(basketX-32,basketY,64,20,6);
+  ctx.fill();
+
+  ctx.strokeStyle="#87583C";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  // Pegangan keranjang
+  ctx.strokeStyle="#87583C";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.arc(basketX,basketY+4,24,Math.PI,0);
+  ctx.stroke();
+
+  // Cahaya
+  objects.forEach(o=>{
+    ctx.save();
+
+    ctx.shadowColor="#D5A94E";
+    ctx.shadowBlur=16;
+    ctx.fillStyle=o.color;
+
+    ctx.beginPath();
+    ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.shadowBlur=0;
+    ctx.fillStyle="#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(o.x-2,o.y-2,2,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+  });
+
+  // Garis bawah
+  ctx.strokeStyle="#8FA68B";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(0,310);
+  ctx.lineTo(580,310);
+  ctx.stroke();
+
+}
+
+function updateStats() {
+  document.getElementById("score").textContent=score;
+  document.getElementById("time").textContent=timeLeft;
+  document.getElementById("miss").textContent=misses;
+}
+
+function spawnObject() {
+
+  objects.push({
+    x:20+Math.random()*540,
+    y:-15,
+    r:8+Math.random()*4,
+    speed:2.1+Math.random()*2.1,
+    color:["#D6A94F","#C47D61","#6C9C83","#9B8CC5"][
+      Math.floor(Math.random()*4)
+    ]
+  });
+
+}
+
+function gameLoop(timestamp) {
+
+  if(!running) return;
+
+  let delta=Math.min((timestamp-lastTime)/1000,.05);
+  lastTime=timestamp;
+
+  timeLeft=Math.max(0,35-Math.floor((timestamp-gameStartTime)/1000));
+
+  spawnTimer+=delta;
+
+  if(spawnTimer>.65) {
+    spawnObject();
+    spawnTimer=0;
+  }
+
+  objects.forEach(o=>{
+    o.y+=o.speed;
+
+    if(o.y+o.r>=basketY &&
+       o.y-o.r<=basketY+20 &&
+       Math.abs(o.x-basketX)<37 &&
+       !o.caught) {
+
+      o.caught=true;
+      score++;
+      beep(600+Math.random()*200);
+    }
+
+    if(o.y>330 && !o.caught && !o.missed) {
+      o.missed=true;
+      misses++;
+    }
+  });
+
+  objects=objects.filter(o=>o.y<350&&!o.caught&&!o.missed);
+
+  updateStats();
+  drawGame();
+
+  if(score>=12) {
+    endCatch(true);
+    return;
+  }
+
+  if(misses>=8 || timeLeft<=0) {
+    endCatch(false);
+    return;
+  }
+
+  frameId=requestAnimationFrame(gameLoop);
+
+}
+
+let gameStartTime=0;
+
+function startCatch() {
+
+  cancelAnimationFrame(frameId);
+
+  score=0;
+  misses=0;
+  timeLeft=35;
+  objects=[];
+  basketX=290;
+  spawnTimer=0;
+  running=true;
+  gameEnd=false;
+
+  document.getElementById("catchStart").classList.add("hidden");
+  document.getElementById("catchResult").classList.add("hidden");
+
+  gameStartTime=performance.now();
+  lastTime=gameStartTime;
+
+  updateStats();
+  drawGame();
+
+  frameId=requestAnimationFrame(gameLoop);
+
+}
+
+function endCatch(success) {
+
+  running=false;
+  gameEnd=true;
+
+  cancelAnimationFrame(frameId);
+
+  const result=document.getElementById("catchResult");
+
+  result.classList.remove("hidden");
+
+  if(success) {
+
+    document.getElementById("resultTitle").textContent=
+      "Kamu berhasil!";
+
+    document.getElementById("resultText").textContent=
+      "Semua 12 cahaya berhasil kamu tangkap. Luar biasa!";
+
+    document.getElementById("catchNext").classList.remove("hidden");
+    document.getElementById("catchRetry").classList.add("hidden");
+
+    beep(900);
+
+  }else{
+
+    document.getElementById("resultTitle").textContent=
+      "Belum berhasil!";
+
+    document.getElementById("resultText").textContent=
+      "Jangan menyerah. Coba lagi dan tangkap lebih banyak cahaya.";
+
+    document.getElementById("catchNext").classList.add("hidden");
+    document.getElementById("catchRetry").classList.remove("hidden");
+
+  }
+
+}
+
+// Kendali mouse dan sentuhan
+function moveBasket(event) {
+
+  const rect=canvas.getBoundingClientRect();
+
+  const x=(event.clientX-rect.left)*(580/rect.width);
+
+  basketX=Math.max(34,Math.min(546,x));
+
+}
+
+canvas.addEventListener("pointermove",event=>{
+  if(running) moveBasket(event);
+});
+
+canvas.addEventListener("pointerdown",event=>{
+  if(running) moveBasket(event);
+});
+
+// Kendali keyboard
+document.addEventListener("keydown",event=>{
+
+  if(!running) return;
+
+  if(event.key==="ArrowLeft") {
+    basketX=Math.max(34,basketX-24);
+  }
+
+  if(event.key==="ArrowRight") {
+    basketX=Math.min(546,basketX+24);
+  }
+
+});
+
+// Tampilan awal kanvas
+drawGame();
+
+// ===================================
+// TOMBOL MENOLAK YANG KABUR
+// ===================================
+
+const no=document.getElementById("no");
+const area=document.getElementById("decisionArea");
+
+let attempts=0;
+
+function escapeButton() {
+
+  attempts++;
+
+  const maxX=area.clientWidth-no.offsetWidth-8;
+  const maxY=area.clientHeight-no.offsetHeight-8;
+
+  no.style.right="auto";
+  no.style.left=(8+Math.random()*Math.max(0,maxX))+"px";
+  no.style.top=(8+Math.random()*Math.max(0,maxY))+"px";
+
+  if(attempts===3) {
+    no.textContent="YAKIN NIH? 😂";
+    toast("Adek, coba pikirkan lagi.");
+  }
+
+  if(attempts===6) {
+    no.textContent="KEJAR AKU!";
+    toast("Wah, masih semangat mengejar ya?");
+  }
+
+  if(attempts===10) {
+    no.textContent="WKWKWK!";
+  }
+
+  beep(350+Math.random()*200);
+
+}
+
+no.addEventListener("mouseenter",escapeButton);
+
+no.addEventListener("touchstart",e=>{
+  e.preventDefault();
+  escapeButton();
+},{passive:false});
+
+no.addEventListener("click",escapeButton);
+
+// ===================================
+// ENDING
+// ===================================
+
+function finish() {
+  go(6);
+  celebration();
+}
+
+function celebration() {
+
+  const symbols=["✦","✧","❀","♡","★"];
+
+  for(let i=0;i<90;i++) {
+
+    setTimeout(()=>{
+
+      const p=document.createElement("div");
+      p.className="particle";
+      p.textContent=symbols[
+        Math.floor(Math.random()*symbols.length)
+      ];
+
+      p.style.left=Math.random()*100+"vw";
+      p.style.color=["#C99B55","#34776E","#C47D61","#A8BDA7"][
+        Math.floor(Math.random()*4)
+      ];
+
+      p.style.fontSize=(12+Math.random()*17)+"px";
+
+      document.body.appendChild(p);
+
+      setTimeout(()=>p.remove(),4000);
+
+    },i*25);
+
+  }
+
+}
+
+// ===================================
+// ULANGI GAME
+// ===================================
+
+function restart() {
+
+  collectedReset();
+
+  go(0);
+
+}
+
+function collectedReset() {
+
+  sequence=[];
+  playerIndex=0;
+  memoryActive=false;
+  memoryWon=false;
+
+  tiles.forEach(t=>{
+    t.disabled=false;
+    t.classList.remove("active");
+  });
+
+  document.getElementById("memoryStart").classList.remove("hidden");
+  document.getElementById("memoryNext").classList.add("hidden");
+
+  document.getElementById("memoryStatus").textContent=
+    "Tekan tombol mulai untuk melihat pola.";
+
+  running=false;
+  cancelAnimationFrame(frameId);
+
+  document.getElementById("catchResult").classList.add("hidden");
+  document.getElementById("catchStart").classList.remove("hidden");
+
+  score=0;
+  misses=0;
+  timeLeft=35;
+  objects=[];
+
+  updateStats();
+  drawGame();
+
+  attempts=0;
+  no.textContent="BELUM MAU";
+  no.style.position="absolute";
+  no.style.right="6%";
+  no.style.left="auto";
+  no.style.top="60px";
+
+}
+
+</script>
+
+</body>
+</html>
